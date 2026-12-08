@@ -19,6 +19,10 @@ hide empty members
 '   Interface <|.. Class    ' realization:    Class implements Interface
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top, which
 '  is the convention used in these notes.)
+class Library {
+- catalogue : List<Item>
+- people : List<Person>
+}
 
 abstract class Item {
   - title : String
@@ -27,19 +31,38 @@ abstract class Item {
   + getCatalogueNumber() : String
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+class BorrowableItem implements Item {
+- borrowLength : int
+- onLoan : Boolean
+- holds : List <Member>
++ getTitle() : String
++ getCatalogueNumber() : String
++ putHold() : void
++ borrow() : Boolean
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+class NotBorrowableItem implements Item {
++ getTitle() : String
++ getCatalogueNumber() : String
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+abstract class Person {
+  - name : String
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+class Member implements Person {
+- fees : double
+- memberNumber : int
++ logIn() : Boolean
+}
 
-' TODO: add the arrows between all of your types.
+class Librarian implements Person {
++ addItem(item : Item) : void
++ waiveFee(member : Member) : void
+}
+
+Library --> Item : uses
+Library --> Person : uses
+BorrowableItem --> Member : uses
 
 @enduml
