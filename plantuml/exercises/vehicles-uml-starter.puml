@@ -42,7 +42,7 @@ class ElectricCar {
 
 Chargeable <|.. ElectricCar
 Vehicle <|-- Car
-Vehicle <|-- ElectricCar
+Car <|-- ElectricCar
 
 ' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
 '       (with their fields and methods), then add the arrows between all four
