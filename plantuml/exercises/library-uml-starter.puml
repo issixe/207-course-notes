@@ -63,6 +63,6 @@ class Librarian implements Person {
 
 Library --> Item : uses
 Library --> Person : uses
-BorrowableItem --> Member : uses
+BorrowableItem --> Person : uses
 
 @enduml
