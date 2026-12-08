@@ -31,7 +31,7 @@ abstract class Item {
   + getCatalogueNumber() {abstract}: String
 }
 
-class BorrowableItem implements Item {
+class BorrowableItem {
   - borrowLength : int
   - onLoan : Boolean
   - holds : List <Member>
@@ -41,7 +41,7 @@ class BorrowableItem implements Item {
   + borrow() : Boolean
 }
 
-class NotBorrowableItem implements Item {
+class NotBorrowableItem {
   + getTitle() : String
   + getCatalogueNumber() : String
 }
@@ -50,19 +50,23 @@ abstract class Person {
   # name : String
 }
 
-class Member implements Person {
+class Member {
   - fees : double
   - memberNumber : int
   + logIn() : Boolean
 }
 
-class Librarian implements Person {
+class Librarian {
   + addItem(item : Item) : void
   + waiveFee(member : Member) : void
 }
 
-Library --> Item : uses
-Library --> Person : uses
-BorrowableItem --> Person : uses
+Library o--> Item
+Library o--> Person
+BorrowableItem o--> Person
+Item    <|-- BorrowableItem
+Item    <|-- NotBorrowableItem
+Person    <|-- Member
+Person    <|-- Librarian
 
 @enduml
