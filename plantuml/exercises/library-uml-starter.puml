@@ -25,40 +25,40 @@ class Library {
 }
 
 abstract class Item {
-  - title : String
-  - catalogueNumber : String
+  # title : String
+  # catalogueNumber : String
+  + getTitle() {abstract}: String
+  + getCatalogueNumber() {abstract}: String
+}
+
+class BorrowableItem implements Item {
+  - borrowLength : int
+  - onLoan : Boolean
+  - holds : List <Member>
+  + getTitle() : String
+  + getCatalogueNumber() : String
+  + putHold() : void
+  + borrow() : Boolean
+}
+
+class NotBorrowableItem implements Item {
   + getTitle() : String
   + getCatalogueNumber() : String
 }
 
-class BorrowableItem implements Item {
-- borrowLength : int
-- onLoan : Boolean
-- holds : List <Member>
-+ getTitle() : String
-+ getCatalogueNumber() : String
-+ putHold() : void
-+ borrow() : Boolean
-}
-
-class NotBorrowableItem implements Item {
-+ getTitle() : String
-+ getCatalogueNumber() : String
-}
-
 abstract class Person {
-  - name : String
+  # name : String
 }
 
 class Member implements Person {
-- fees : double
-- memberNumber : int
-+ logIn() : Boolean
+  - fees : double
+  - memberNumber : int
+  + logIn() : Boolean
 }
 
 class Librarian implements Person {
-+ addItem(item : Item) : void
-+ waiveFee(member : Member) : void
+  + addItem(item : Item) : void
+  + waiveFee(member : Member) : void
 }
 
 Library --> Item : uses
